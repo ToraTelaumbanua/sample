@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Birthday</title>
+  <style>
+    body {
+      background: #000;
+      color: #aaa;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    #clock {
+      font-size: 5em;
+      letter-spacing: 4px;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock">23:55:00</div>
+  <div id="message">19 August</div>
+
+  <script>
+    // mulai dari 23:55:00
+    let start = new Date();
+    start.setHours(23, 59, 30, 0);
+
+    // target stop 00:00:00 (hari berikutnya)
+    let end = new Date(start);
+    end.setHours(24, 0, 0, 0);
+
+    function updateClock() {
+      let now = new Date(start.getTime());
+      let h = String(now.getHours()).padStart(2,'0');
+      let m = String(now.getMinutes()).padStart(2,'0');
+      let s = String(now.getSeconds()).padStart(2,'0');
+      document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+
+      // kalau udah 00:00:00 → stop
+      if (now.getTime() >= end.getTime()) {
+        document.getElementById("message").textContent = "Happy Birthday to me.";
+        clearInterval(timer);
+      }
+      start.setSeconds(start.getSeconds() + 1);
+    }
+
+    let timer = setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
